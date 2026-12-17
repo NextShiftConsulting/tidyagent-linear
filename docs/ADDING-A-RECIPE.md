@@ -14,7 +14,7 @@ Keep it thin: all HTTP, auth, pagination and error handling live in the
    `LinearClient` returning typed data (`Issue`, `Comment`, `Page<T>`,
    or a new `#[derive(Serialize, Deserialize)]` struct).
 3. **Create the crate.** Copy the smallest existing recipe
-   (`tidy-check-access` is 40 lines): `crates/tidy-<name>/Cargo.toml`
+   (`tidy-check-linear` is 40 lines): `crates/tidy-<name>/Cargo.toml`
    depends on `tidy-linear`, `serde_json`, `clap`; `src/main.rs` parses
    args, calls the client, prints JSON.
 4. **Follow the output contract.** JSON to stdout; pagination cursors
