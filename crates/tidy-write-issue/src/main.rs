@@ -3,7 +3,7 @@
 //! (`NEX-123`) is the handle every other recipe takes.
 
 use clap::Parser;
-use std::io::Read;
+use std::io::{IsTerminal, Read};
 use std::process::ExitCode;
 use tidy_linear::LinearClient;
 
@@ -16,8 +16,7 @@ struct Args {
     /// Issue title.
     #[arg(long)]
     title: String,
-    /// Description (markdown). Reads stdin when omitted and stdin is
-    /// not a terminal.
+    /// Description (markdown). Reads piped stdin when omitted.
     #[arg(long)]
     description: Option<String>,
     /// Priority: 0 none, 1 urgent, 2 high, 3 medium, 4 low.
@@ -45,7 +44,8 @@ fn main() -> ExitCode {
 
     let description = match args.description {
         Some(d) => Some(d),
-        None => {
+        // Piped stdin carries the description; a terminal means none.
+        None if !std::io::stdin().is_terminal() => {
             let mut buf = String::new();
             match std::io::stdin().read_to_string(&mut buf) {
                 Ok(_) if !buf.trim().is_empty() => Some(buf),
@@ -56,6 +56,7 @@ fn main() -> ExitCode {
                 }
             }
         }
+        None => None,
     };
 
     match client.write_issue(&team.id, &args.title, description.as_deref(), args.priority) {
