@@ -47,7 +47,7 @@ way you like:
 
 ```bash
 export LINEAR_API_KEY=lin_api_…        # direct
-tidy-check-access
+tidy-check-linear
 ```
 
 Inside Next Shift Consulting a credential gateway injects the same
@@ -66,7 +66,7 @@ a credential; it is never required.
 
 | Recipe | Linear operation | Side effects |
 |---|---|---|
-| `tidy-check-access` | `viewer` | None. Proves the key; names user and org. |
+| `tidy-check-linear` | `viewer` | None. Proves the key; names user and org. |
 | `tidy-list-issues` | `issues` | None. `--team/--status/--label/--assignee` filters; `--all` follows cursors. |
 | `tidy-read-issue` | `issue`, `issue.comments` | None. `--comments` prints the discussion. |
 | `tidy-write-issue` | `issueCreate` | **Creates an issue.** `--team` takes a key or UUID; `--description` or piped stdin. |
@@ -89,7 +89,7 @@ a credential; it is never required.
 ## Examples
 
 ```bash
-tidy-check-access
+tidy-check-linear
 # {"domain":"linear","contract":"prove-credential-name-identity",
 #  "access":{"id":"u1","name":"Rudy","organization":{"name":"Next Shift",...}}}
 

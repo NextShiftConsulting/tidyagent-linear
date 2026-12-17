@@ -9,7 +9,7 @@ Review against `NextShiftConsulting/tidyagent`:
 |---|---|---|---|
 | Cookbook | `tidyagent-linear` | `tidyagent-<domain>` | Pass |
 | Engine crate | `tidy-linear` | `tidy-<thing>` | Pass |
-| Recipe | `tidy-check-access` | verb `check` is glossary §1 | Pass, object open (below) |
+| Recipe | `tidy-check-linear` | verb `check` is glossary §1 | Pass, object open (below) |
 | Recipe | `tidy-list-issues` | verb `list`, object is a noun | Pass |
 | Recipe | `tidy-read-issue` | verb `read` is glossary §3 | Pass |
 | Recipe | `tidy-write-issue` | verb `write` (export/create) | Pass |
@@ -26,7 +26,7 @@ Review against `NextShiftConsulting/tidyagent`:
 
 - crates.io: all nine crate names checked 2026-12-17 — free.
 - GitHub: no `tidyagent-linear` repository before this one.
-- `tidy-check-access` is intentionally the same name as in
+- `tidy-check-linear` is intentionally the same name as in
   tidyagent-slack and tidyagent-substack — the shared probe contract
   (same name ⇒ same contract, tidyagent/docs/ADDING-A-RECIPE.md).
 
@@ -34,7 +34,7 @@ Review against `NextShiftConsulting/tidyagent`:
 
 | Word | Where used | Proposal |
 |---|---|---|
-| `access` | `tidy-check-access` | Same word as the other two cookbooks — decide once for all. |
+| `access` | `tidy-check-linear` | Same word as the other two cookbooks — decide once for all. |
 | `update` | `tidy-update-issue` | `update` IS a glossary word (§1: "moves extensions to newer approved versions"), but its meaning there is extension-versioning. Using it for "patch fields on an issue" extends the word's meaning — rule 1 needs Rudy's call. Alternative: rename to `tidy-write-issue --id <issue>` (patch as a form of write), which costs the create/patch distinction rule 5 wants. |
 | `issue`, `comment`, `status`, `label` | recipe objects, Linear domain nouns | Linear-native terms; recommend accepting as domain vocabulary. `status` was chosen over Linear's internal `state` because it names the user's intent. |
 
