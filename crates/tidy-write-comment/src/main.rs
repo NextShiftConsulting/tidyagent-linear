@@ -2,7 +2,7 @@
 //! Wraps `commentCreate`. This is how lanes report back.
 
 use clap::Parser;
-use std::io::Read;
+use std::io::{IsTerminal, Read};
 use std::process::ExitCode;
 use tidy_linear::LinearClient;
 
@@ -11,7 +11,7 @@ use tidy_linear::LinearClient;
 struct Args {
     /// Issue identifier (NEX-123) or UUID.
     issue: String,
-    /// Comment body (markdown). Reads stdin when omitted.
+    /// Comment body (markdown). Reads piped stdin when omitted.
     #[arg(long)]
     body: Option<String>,
 }
@@ -20,7 +20,7 @@ fn main() -> ExitCode {
     let args = Args::parse();
     let body = match args.body {
         Some(b) => b,
-        None => {
+        None if !std::io::stdin().is_terminal() => {
             let mut buf = String::new();
             if let Err(e) = std::io::stdin().read_to_string(&mut buf) {
                 eprintln!("tidy-write-comment/input fix_the_input: stdin: {e}");
@@ -28,6 +28,7 @@ fn main() -> ExitCode {
             }
             buf
         }
+        None => String::new(),
     };
     if body.trim().is_empty() {
         eprintln!("tidy-write-comment/empty_body fix_the_input: comment body is empty");

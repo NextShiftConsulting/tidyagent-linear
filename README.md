@@ -47,17 +47,17 @@ export LINEAR_API_KEY=lin_api_…        # direct
 tidy-check-access
 ```
 
-Inside Next Shift Consulting the key arrives through the
-`r-swarm-auth` credential gateway instead — same variable, injected at
-launch:
-
-```bash
-r-swarm-auth run --env LINEAR_API_KEY=<logical-name> -- tidy-check-access
-```
+Inside Next Shift Consulting a credential gateway injects the same
+variable at launch — the recipe sees only its environment either way.
 
 Required token: a Linear **personal API key** (`lin_api_…`). The key
 rides the `Authorization` header verbatim — Linear's form, no `Bearer`
 prefix.
+
+**Test seam.** `TIDY_LINEAR_API` overrides the API base URL at client
+construction — it exists so tests can exercise real HTTP against a
+local stub with zero credentials and zero external network. It is not
+a credential; it is never required.
 
 ## Recipes
 
@@ -66,9 +66,9 @@ prefix.
 | `tidy-check-access` | `viewer` | None. Proves the key; names user and org. |
 | `tidy-list-issues` | `issues` | None. `--team/--status/--label/--assignee` filters; `--all` follows cursors. |
 | `tidy-read-issue` | `issue`, `issue.comments` | None. `--comments` prints the discussion. |
-| `tidy-write-issue` | `issueCreate` | **Creates an issue.** `--team` takes a key or UUID. |
+| `tidy-write-issue` | `issueCreate` | **Creates an issue.** `--team` takes a key or UUID; `--description` or piped stdin. |
 | `tidy-update-issue` | `issueUpdate` | **Patches an issue.** Only given fields change; `--status` takes a name or UUID. |
-| `tidy-write-comment` | `commentCreate` | **Appends a comment.** |
+| `tidy-write-comment` | `commentCreate` | **Appends a comment.** `--body` or piped stdin. |
 | `tidy-list-statuses` | `team.states` | None. State names are team-scoped; prints UUIDs for `--status`. |
 | `tidy-list-labels` | `team.labels` | None. Prints UUIDs for `--labels`. |
 
@@ -96,7 +96,7 @@ tidy-list-issues --team NEX --status "In Progress" --limit 2
 
 tidy-read-issue NEX-320 --comments
 # {"identifier":"NEX-320", ...}            ← the issue
-# {"id":"c1","body":"…","user":{"displayName":"Rudy"}, ...}   ← comments after
+# {"id":"c1","body":"…","user":{"display_name":"Rudy"}, ...}   ← comments after
 
 tidy-write-issue --team NEX --title "..." --priority 3
 # {"identifier":"NEX-331","url":"https://linear.app/.../NEX-331", ...}
