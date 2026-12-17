@@ -48,16 +48,13 @@ page.
 
 ## Credentials
 
-Every recipe reads `LINEAR_API_KEY` from its environment. Set it any
-way you like:
+Every recipe reads `LINEAR_API_KEY` from its environment. Let a
+credential service put it there when the recipe starts. If you do not
+have one, use a password manager that can start a program with a key
+in its environment.
 
-```bash
-export LINEAR_API_KEY=lin_api_…        # direct
-tidy-check-linear
-```
-
-A credential service can inject the same variable at launch — the
-recipe only ever sees its environment.
+Do not put the key in a file or type it into a command: the shell
+saves what you type.
 
 Required token: a Linear **personal API key** (`lin_api_…`). The key
 rides the `Authorization` header verbatim — Linear's form, no `Bearer`
