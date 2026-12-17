@@ -26,6 +26,15 @@ Doing something once, in a chat? The MCP server is the comfortable
 path. Doing it the same way every night, in a script or on a machine
 with no agent? That is what these programs are for.
 
+## Install
+
+`tidy-get` (in
+[tidyagent](https://github.com/NextShiftConsulting/tidyagent))
+installs all of these recipes as ready-made binaries — no Rust
+needed. Each recipe also has its own installer on the
+[Releases](https://github.com/NextShiftConsulting/tidyagent-linear/releases)
+page.
+
 ## Build and run
 
 ```bash
@@ -50,8 +59,8 @@ export LINEAR_API_KEY=lin_api_…        # direct
 tidy-check-linear
 ```
 
-Inside Next Shift Consulting a credential gateway injects the same
-variable at launch — the recipe sees only its environment either way.
+A credential service can inject the same variable at launch — the
+recipe only ever sees its environment.
 
 Required token: a Linear **personal API key** (`lin_api_…`). The key
 rides the `Authorization` header verbatim — Linear's form, no `Bearer`
