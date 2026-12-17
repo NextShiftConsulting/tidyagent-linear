@@ -14,14 +14,17 @@ Linear API key.
 
 ## Surfaces
 
-This repo is one of two ways into Linear. It provides only the
-`tidy-*` binaries — scripts, lanes, headless agents.
+Two ways to talk to Linear — pick the one that fits the job.
 
-A separate option is Linear's MCP server — conversational tools for
-agents that support MCP. It is installed and configured separately;
-it is not part of this repo.
+- **This repo** gives you the `tidy-*` programs. Each does one thing,
+  always the same way, and prints JSON you can pipe into other tools.
+- **Linear's MCP server** gives an agent a wider set of tools —
+  search, attachments, documents — inside apps that support MCP. It
+  is installed separately; it is not part of this repo.
 
-Headless → these binaries; interactive → the MCP server.
+Doing something once, in a chat? The MCP server is the comfortable
+path. Doing it the same way every night, in a script or on a machine
+with no agent? That is what these programs are for.
 
 ## Build and run
 
