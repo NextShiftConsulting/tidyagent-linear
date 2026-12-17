@@ -14,14 +14,14 @@ Linear API key.
 
 ## Surfaces
 
-Two paths into Linear, same API and same credential plane:
+This repo is one of two ways into Linear. It provides only the
+`tidy-*` binaries — scripts, lanes, headless agents.
 
-- **This cookbook** — `tidy-*` binaries. Use it for scripts, lanes,
-  headless agents, and anywhere an MCP host isn't wired.
-- **The Linear MCP server** — conversational tools (`list_issues`,
-  `save_issue`, `list_comments`). Use it inside MCP-capable agents.
+A separate option is Linear's MCP server — conversational tools for
+agents that support MCP. It is installed and configured separately;
+it is not part of this repo.
 
-Headless → cookbook; interactive → MCP.
+Headless → these binaries; interactive → the MCP server.
 
 ## Build and run
 
