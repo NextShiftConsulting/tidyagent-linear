@@ -100,7 +100,7 @@ a credential; it is never required.
 ```bash
 tidy-check-linear
 # {"domain":"linear","contract":"prove-credential-name-identity",
-#  "access":{"id":"u1","name":"Rudy","organization":{"name":"Next Shift",...}}}
+#  "access":{"id":"u1","name":"Ada","organization":{"name":"Next Shift",...}}}
 
 tidy-list-issues --team NEX --status "In Progress" --limit 2
 # {"id":"…","identifier":"NEX-320","title":"tidyagent-ldraw cookbook", ...}
@@ -108,7 +108,7 @@ tidy-list-issues --team NEX --status "In Progress" --limit 2
 
 tidy-read-issue NEX-320 --comments
 # {"identifier":"NEX-320", ...}            ← the issue
-# {"id":"c1","body":"…","user":{"display_name":"Rudy"}, ...}   ← comments after
+# {"id":"c1","body":"…","user":{"display_name":"Ada"}, ...}    ← comments after
 
 tidy-write-issue --team NEX --title "..." --priority 3
 # {"identifier":"NEX-331","url":"https://linear.app/.../NEX-331", ...}
