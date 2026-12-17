@@ -3,8 +3,8 @@
 Linear cookbook for TidyAgent, by Next Shift Consulting LLC.
 
 A cookbook is a set of recipes for one domain. Here each recipe is a
-small command-line program named `tidy-<verb>-<object>` that wraps one
-Linear GraphQL operation. Shared logic — HTTP, auth, pagination,
+small command-line program named `tidy-<verb>-<object>` that wraps a
+slice of Linear's GraphQL API. Shared logic — HTTP, auth, pagination,
 errors — lives in the `tidy-linear` engine crate so the recipes stay
 thin.
 
