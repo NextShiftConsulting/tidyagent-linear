@@ -602,11 +602,11 @@ mod tests {
             "viewer",
             200,
             vec![],
-            r#"{"data":{"viewer":{"id":"u1","name":"Rudy","email":"r@example.com","organization":{"name":"Next Shift","urlKey":"nextshift"}}}}"#,
+            r#"{"data":{"viewer":{"id":"u1","name":"Ada","email":"r@example.com","organization":{"name":"Next Shift","urlKey":"nextshift"}}}}"#,
         )]);
         let client = LinearClient::with_base("lin_api_test", &stub.base);
         let v = client.check_access().unwrap();
-        assert_eq!(v.name, "Rudy");
+        assert_eq!(v.name, "Ada");
         assert_eq!(v.organization.unwrap().url_key, "nextshift");
         let req = stub.seen.recv().unwrap();
         // API key rides verbatim — no Bearer prefix.
